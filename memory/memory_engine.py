@@ -129,9 +129,14 @@ class MemoryEngine:
         with self.connect() as db:
             rows = db.execute(
                 """SELECT id, session_id, role, content, created_at
-                   FROM messages
-                   WHERE session_id = ?
-                   ORDER BY id ASC LIMIT ?""",
+                   FROM (
+                       SELECT id, session_id, role, content, created_at
+                       FROM messages
+                       WHERE session_id = ?
+                       ORDER BY id DESC
+                       LIMIT ?
+                   )
+                   ORDER BY id ASC""",
                 (session_id, limit)
             ).fetchall()
 

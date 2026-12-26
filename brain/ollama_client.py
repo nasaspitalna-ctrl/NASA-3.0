@@ -1,3 +1,4 @@
+import threading
 import json
 import time
 import urllib.request
@@ -27,8 +28,26 @@ class OllamaClient:
         )
 
         self.profile_manager = ProfileManager()
+        # Isolate diagnostics between concurrent request threads.
+        self._request_state = threading.local()
         self.last_elapsed = 0.0
         self.last_error = None
+
+    @property
+    def last_elapsed(self):
+        return getattr(self._request_state, "last_elapsed", 0.0)
+
+    @last_elapsed.setter
+    def last_elapsed(self, value):
+        self._request_state.last_elapsed = value
+
+    @property
+    def last_error(self):
+        return getattr(self._request_state, "last_error", None)
+
+    @last_error.setter
+    def last_error(self, value):
+        self._request_state.last_error = value
 
     def _request(self, endpoint, payload=None):
         url = self.base_url + endpoint
