@@ -74,5 +74,25 @@ class MemoryEngineTests(unittest.TestCase):
             self.memory.add_message(session, "admin", "Test")
 
 
+    def test_get_messages_returns_latest_messages_in_order(self):
+        session = self.memory.create_session("Long history")
+
+        for index in range(1005):
+            self.memory.add_message(
+                session,
+                "user",
+                f"message-{index:04d}"
+            )
+
+        messages = self.memory.get_messages(session, limit=20)
+
+        self.assertEqual(len(messages), 20)
+        self.assertEqual(messages[0]["content"], "message-0985")
+        self.assertEqual(messages[-1]["content"], "message-1004")
+
+        contents = [item["content"] for item in messages]
+        self.assertEqual(contents, sorted(contents))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
