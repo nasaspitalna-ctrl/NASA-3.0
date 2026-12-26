@@ -1,0 +1,63 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Local data and generated files
+database/
+workspace/
+reports/
+logs/
+.cache/
+temp/
+tmp/
+unittest_results.txt
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+*.bak*
+*.backup*
+*.pre_*
+
+# AI models
+*.gguf
+*.safetensors
+*.onnx
+ollama_models/
+models/
+
+# Android artifacts
+*.apk
+*.aab
+*.dex
+*.odex
+*.vdex
+.gradle/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+secrets/
+credentials/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+create_deep_link_analyzer.ps1
