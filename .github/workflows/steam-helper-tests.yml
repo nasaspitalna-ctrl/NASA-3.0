@@ -1,0 +1,51 @@
+name: Steam Helper tests
+on:
+  push:
+    paths:
+      - "extensions/steam-helper/**"
+      - ".github/workflows/steam-helper-tests.yml"
+  pull_request:
+    paths:
+      - "extensions/steam-helper/**"
+      - ".github/workflows/steam-helper-tests.yml"
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Compile companion and tests
+        run: python -m py_compile extensions/steam-helper/steam_auth_server.py extensions/steam-helper/tests/test_auth_server.py
+      - name: Run unit tests
+        run: python -m unittest discover -s extensions/steam-helper/tests -v
+      - name: Validate manifest JSON
+        run: python -m json.tool extensions/steam-helper/manifest.json > /dev/null
+      - name: Check extension JavaScript syntax
+        run: |
+          node --check extensions/steam-helper/popup.js
+          node --check extensions/steam-helper/audit_content.js
+      - name: Build Firefox ZIP (browser files only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/nasa-steam-helper-package"
+          mkdir -p "$stage"
+          cp extensions/steam-helper/manifest.json "$stage/"
+          cp extensions/steam-helper/popup.html "$stage/"
+          cp extensions/steam-helper/popup.css "$stage/"
+          cp extensions/steam-helper/popup.js "$stage/"
+          cp extensions/steam-helper/audit_content.js "$stage/"
+          mkdir -p dist
+          (cd "$stage" && zip -qr "$GITHUB_WORKSPACE/dist/NASA-Steam-Helper-1.2.0.zip" .)
+      - name: Upload Firefox ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NASA-Steam-Helper-1.2.0
+          path: dist/NASA-Steam-Helper-1.2.0.zip
+          if-no-files-found: error
+          retention-days: 14
