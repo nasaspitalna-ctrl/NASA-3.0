@@ -48,6 +48,7 @@ async function pollAuth() {
       if (!/^7656119\d{10}$/.test(steamid)) throw new Error("Steam returned an invalid account identifier.");
       const account = { steamid, profileUrl: "https://steamcommunity.com/profiles/" + steamid, savedAt: new Date().toISOString() };
       await browser.storage.local.set({ steamAccount: account });
+      try { await request("/auth/logout", { method: "POST", body: "{}" }); } catch (_) {}
       $("status").textContent = "Steam account connected and saved locally.";
       await createBackup(false); await render();
     } else if (result.status === "error") {
