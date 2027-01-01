@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div><h1>Steam Helper</h1><p class="subtitle">Your Steam companion</p></div>
+    </header>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Steam profile</h2><span id="status" class="status">Not connected</span></div>
+      <label for="profileUrl">Profile URL</label>
+      <input id="profileUrl" type="url" placeholder="https://steamcommunity.com/id/yourname">
+      <button id="saveProfile" class="primary">Save profile</button>
+      <p class="hint">This saves a profile link only. Steam sign-in is not enabled in this starter build.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Saved data</h2>
+      <p class="hint">Export or restore this extension's settings as a JSON file.</p>
+      <div class="actions">
+        <button id="exportData">Export JSON</button>
+        <button id="importData">Import JSON</button>
+        <input id="fileInput" type="file" accept="application/json,.json" hidden>
+      </div>
+      <button id="clearData" class="danger">Clear saved data</button>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <footer>Local storage · No passwords or session cookies</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
