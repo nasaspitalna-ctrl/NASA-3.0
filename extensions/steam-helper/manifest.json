@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "NASA Steam Helper",
+  "version": "1.0.0",
+  "description": "Save and export your own Steam account identifier and profile link.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["http://127.0.0.1:8767/*"],
+  "action": {
+    "default_title": "NASA Steam Helper",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nasa-steam-helper@nasaspitalna.local",
+      "strict_min_version": "128.0"
+    }
+  }
+}
