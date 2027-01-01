@@ -6,12 +6,15 @@ from urllib.request import Request, urlopen
 import json
 import re
 import secrets
+import time
 
 HOST = "127.0.0.1"
 PORT = 8767
 STEAM_OPENID = "https://steamcommunity.com/openid/login"
 STEAM_ID_RE = re.compile(r"^7656119\d{10}$")
 _state = None
+_state_created = 0.0
+STATE_TTL_SECONDS = 300
 _result = {"status": "idle"}
 
 def verify_assertion(params, expected_return_to):
@@ -52,12 +55,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        global _state, _result
+        global _state, _state_created, _result
         parsed = urlparse(self.path)
         if parsed.path == "/health":
             return self.send_json(200, {"ok": True})
         if parsed.path == "/auth/start":
             _state = secrets.token_urlsafe(24)
+            _state_created = time.monotonic()
             _result = {"status": "pending"}
             callback = f"http://{HOST}:{PORT}/auth/callback"
             fields = {
@@ -72,7 +76,9 @@ class Handler(BaseHTTPRequestHandler):
         if parsed.path == "/auth/callback":
             query = parse_qs(parsed.query, keep_blank_values=True)
             state = query.get("state", [""])[0]
-            if not _state or state != _state:
+            if not _state or state != _state or time.monotonic() - _state_created > STATE_TTL_SECONDS:
+                _state = None
+                _state_created = 0.0
                 _result = {"status": "error", "message": "Authentication state mismatch."}
                 return self.send_html("Authentication rejected. You can close this tab.")
             expected_return_to = f"http://{HOST}:{PORT}/auth/callback?state={_state}"
@@ -81,20 +87,23 @@ class Handler(BaseHTTPRequestHandler):
                 steamid = verify_assertion(params, expected_return_to)
                 _result = {"status": "authenticated", "steamid": steamid}
                 _state = None
+                _state_created = 0.0
                 return self.send_html("Steam account verified. Return to the extension popup.")
             except Exception as exc:
                 _result = {"status": "error", "message": str(exc)[:180]}
                 _state = None
+                _state_created = 0.0
                 return self.send_html("Steam verification failed. Return to the extension popup.")
         if parsed.path == "/auth/status":
             return self.send_json(200, _result)
         return self.send_json(404, {"error": "not found"})
 
     def do_POST(self):
-        global _state, _result
+        global _state, _state_created, _result
         if urlparse(self.path).path != "/auth/logout":
             return self.send_json(404, {"error": "not found"})
         _state = None
+        _state_created = 0.0
         _result = {"status": "idle"}
         return self.send_json(200, {"ok": True})
 
