@@ -1,28 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>NASA Steam Helper</title>
-  <link rel="stylesheet" href="popup.css">
-</head>
-<body>
-  <main>
-    <header><span class="mark">N</span><div><h1>Steam Helper</h1><p>Personal profile backup</p></div></header>
-    <section class="status" id="status" role="status">Checking local companion…</section>
-    <button id="connect" type="button">Connect Steam account</button>
-    <section id="account" hidden>
-      <h2>Saved account</h2>
-      <p id="steamid" class="steamid"></p>
-      <a id="profile" target="_blank" rel="noopener noreferrer">Open Steam profile ↗</a>
-      <div class="actions">
-        <button id="export" class="secondary" type="button">Export JSON</button>
-        <button id="disconnect" class="danger" type="button">Disconnect</button>
-      </div>
-    </section>
-    <p class="note">Authentication happens on Steam's website. This extension never asks for or stores your Steam password.</p>
-    <p class="error" id="error" aria-live="polite"></p>
-  </main>
-  <script src="popup.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NASA Steam Helper</title><link rel="stylesheet" href="popup.css"></head><body><main>
+<header><span class="mark">N</span><div><h1>Steam Helper</h1><p>Profile backup + security audit</p></div></header>
+<section class="status" id="status" role="status">Checking local companion…</section><button id="connect" type="button">Connect Steam account</button>
+<section id="account" hidden><h2>Saved account</h2><p id="steamid" class="steamid"></p><a id="profile" target="_blank" rel="noopener noreferrer">Open Steam profile ↗</a><div class="actions"><button id="export" class="secondary" type="button">Export JSON</button><button id="disconnect" class="danger" type="button">Disconnect</button></div></section>
+<hr><h2>Redacted storage audit</h2><p class="note">Checks Steam page storage key names only. Never reads or exports values, cookies, or credentials.</p><button id="scan" class="secondary" type="button">Scan current Steam tab</button><section id="audit" class="audit" aria-live="polite">No scan run yet.</section>
+<p class="note">Authentication happens on Steam's website. This extension never asks for or stores your Steam password.</p><p class="error" id="error" aria-live="polite"></p></main><script src="popup.js"></script></body></html>
