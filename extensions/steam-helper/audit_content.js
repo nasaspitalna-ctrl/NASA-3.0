@@ -11,14 +11,19 @@ function inspectKeyNames(storage, label) {
   try {
     for (let i = 0; i < storage.length; i += 1) {
       const key = storage.key(i);
-      if (typeof key === "string" && SENSITIVE_KEY.test(key)) matches.push({ storage: label, category: classify(key) });
+      if (typeof key === "string" && SENSITIVE_KEY.test(key)) matches.push({ category: classify(key) });
     }
     return { storage: label, accessible: true, matches };
   } catch (_) { return { storage: label, accessible: false, matches: [] }; }
 }
-browser.runtime.onMessage.addListener((message) => {
+browser.runtime.onMessage.addListener(message => {
   if (!message || message.type !== "NASA_STEAM_STORAGE_AUDIT") return undefined;
   const local = inspectKeyNames(window.localStorage, "localStorage");
   const session = inspectKeyNames(window.sessionStorage, "sessionStorage");
-  return Promise.resolve({ origin: location.origin, checkedAt: new Date().toISOString(), stores: [local, session], matchCount: local.matches.length + session.matches.length });
+  return Promise.resolve({
+    origin: location.origin,
+    checkedAt: new Date().toISOString(),
+    stores: [local, session],
+    matchCount: local.matches.length + session.matches.length
+  });
 });
