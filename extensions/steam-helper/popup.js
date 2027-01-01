@@ -77,3 +77,15 @@ $("export").addEventListener("click", exportData);
 $("disconnect").addEventListener("click", disconnect);
 checkCompanion();
 render();
+// The popup may close when the Steam tab opens. Resume polling when the user reopens it.
+(async () => {
+  try {
+    const state = await request("/auth/status");
+    if (state.status === "pending") {
+      $("status").textContent = "Complete sign-in on Steam; waiting for confirmation…";
+      if (!pollTimer) pollTimer = setInterval(pollAuth, 1200);
+    } else if (state.status === "authenticated") {
+      await pollAuth();
+    }
+  } catch (_) {}
+})();
