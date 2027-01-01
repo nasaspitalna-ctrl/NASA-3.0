@@ -1,6 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NASA Steam Helper</title><link rel="stylesheet" href="popup.css"></head><body><main>
-<header><span class="mark">N</span><div><h1>Steam Helper</h1><p>Profile backup + security audit</p></div></header>
-<section class="status" id="status" role="status">Checking local companion…</section><button id="connect" type="button">Connect Steam account</button>
-<section id="account" hidden><h2>Saved account</h2><p id="steamid" class="steamid"></p><a id="profile" target="_blank" rel="noopener noreferrer">Open Steam profile ↗</a><div class="actions"><button id="export" class="secondary" type="button">Export JSON</button><button id="disconnect" class="danger" type="button">Disconnect</button></div></section>
-<hr><h2>Redacted storage audit</h2><p class="note">Checks Steam page storage key names only. Never reads or exports values, cookies, or credentials.</p><button id="scan" class="secondary" type="button">Scan current Steam tab</button><section id="audit" class="audit" aria-live="polite">No scan run yet.</section>
-<p class="note">Authentication happens on Steam's website. This extension never asks for or stores your Steam password.</p><p class="error" id="error" aria-live="polite"></p></main><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NASA Steam Helper</title><link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header><span class="mark">N</span><div><h1>Steam Helper</h1><p>Account backup · Security audit</p></div></header>
+  <section class="status" id="status" role="status">Checking local companion…</section>
+
+  <section class="panel">
+    <h2>Steam account backup</h2>
+    <p class="note">Save your SteamID64 and profile reference locally. Sign-in is handled by Steam OpenID.</p>
+    <button id="connect" type="button">Connect Steam account</button>
+    <div id="account" hidden>
+      <p class="steamid" id="steamid"></p>
+      <a id="profile" target="_blank" rel="noopener noreferrer">Open Steam profile ↗</a>
+      <div class="actions">
+        <button id="backup" class="secondary" type="button">Create backup</button>
+        <button id="export" class="secondary" type="button">Export JSON</button>
+      </div>
+      <div class="actions">
+        <button id="import" class="secondary" type="button">Import backup</button>
+        <button id="disconnect" class="danger" type="button">Disconnect</button>
+      </div>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <p class="note" id="backupInfo"></p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Authentication security auditor</h2>
+    <p class="note">Inspects storage key names only. It never reads or exports stored values, cookies, or credentials.</p>
+    <button id="scan" class="secondary" type="button">Scan current Steam tab</button>
+    <button id="exportAudit" class="secondary" type="button" disabled>Export audit report</button>
+    <section id="audit" class="audit" aria-live="polite">No scan run yet.</section>
+  </section>
+  <p class="note footer">No passwords, Steam Guard codes, session values, or authentication tokens are collected.</p>
+  <p class="error" id="error" aria-live="polite"></p>
+</main>
+<script src="popup.js"></script>
+</body></html>
