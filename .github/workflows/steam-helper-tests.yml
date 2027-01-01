@@ -1,0 +1,24 @@
+name: Steam Helper tests
+on:
+  push:
+    paths:
+      - "extensions/steam-helper/**"
+      - ".github/workflows/steam-helper-tests.yml"
+  pull_request:
+    paths:
+      - "extensions/steam-helper/**"
+      - ".github/workflows/steam-helper-tests.yml"
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile companion and tests
+        run: python -m py_compile extensions/steam-helper/steam_auth_server.py extensions/steam-helper/tests/test_auth_server.py
+      - name: Run unit tests
+        run: python -m unittest discover -s extensions/steam-helper/tests -v
+      - name: Validate manifest JSON
+        run: python -m json.tool extensions/steam-helper/manifest.json > /dev/null
