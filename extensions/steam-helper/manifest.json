@@ -8,7 +8,5 @@
     "default_title": "Steam Helper",
     "default_popup": "popup.html"
   },
-  "permissions": ["storage"],
-  "host_permissions": ["https://steamcommunity.com/*"],
-  "icons": {}
+  "permissions": ["storage"]
 }
