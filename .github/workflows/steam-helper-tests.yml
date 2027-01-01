@@ -29,3 +29,23 @@ jobs:
         run: |
           node --check extensions/steam-helper/popup.js
           node --check extensions/steam-helper/audit_content.js
+      - name: Build Firefox ZIP (browser files only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/nasa-steam-helper-package"
+          mkdir -p "$stage"
+          cp extensions/steam-helper/manifest.json "$stage/"
+          cp extensions/steam-helper/popup.html "$stage/"
+          cp extensions/steam-helper/popup.css "$stage/"
+          cp extensions/steam-helper/popup.js "$stage/"
+          cp extensions/steam-helper/audit_content.js "$stage/"
+          mkdir -p dist
+          (cd "$stage" && zip -qr "$GITHUB_WORKSPACE/dist/NASA-Steam-Helper-1.2.0.zip" .)
+      - name: Upload Firefox ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NASA-Steam-Helper-1.2.0
+          path: dist/NASA-Steam-Helper-1.2.0.zip
+          if-no-files-found: error
+          retention-days: 14
